@@ -1,0 +1,449 @@
+---
+author: 
+  name: Pavel Rudnev
+  affiliation: HSE University
+  email: prudnev@hse.ru
+  orcid: 0000-0001-8554-0943
+title: Introduction to the science of language
+subtitle: Semantics and language technology
+format:
+  revealjs: 
+    theme: [custom.scss]
+    highlight-style: dracula
+    chalkboard: true
+    touch: true
+    responsive: true
+    slide-number: true
+    menu:
+      titleSelector: 'h1, h2'
+      useTextContentForMissingTitles: false 
+      hideMissingTitles: true
+jupyter: langtech-py312
+execute: 
+  echo: true
+  warning: false
+  freeze: auto
+slide-level: 2
+bibliography: ../teaching.bib
+lang: en-GB
+rights: CC-by
+filters: 
+  - interlinear
+csl: unified-style-linguistics.csl
+---
+
+## What is meaning?
+
+Focus on what you can do  [@Lewis:1972]:
+
+> When you know the meaning of a word, you can do more than point at the thing it names. You can use it in a sentence, reason with it, and place it in a network of other words.
+
+--------------
+
+Take *dog* as a test case.
+
+- **Reference.** You can identify the furry animals that *dog* denotes.
+- **Entailment.** You know that *I have a dog* entails *I have a pet*.
+- **Synonyms and antonyms.** *Dog* has no clear synonyms or antonyms, but *pleasant* and *nice* are roughly synonymous, and both are antonymous with *unpleasant*.
+- **Hypernyms and hyponyms.** *Animal* is a hypernym of *dog* (more general); *poodle* is a hyponym (more specific).
+- **Conceptual domain.** You can supply other words that belong to the same domain: *cat*, *bark*, *walk*.
+- **Relational perspective.** If the word describes a relation or transaction, you know the alternate perspective: *parent* ↔ *child*, *buy* ↔ *sell*.
+- **Register and sentiment.** You know that *doggie* is informal and that *win* feels positive.
+
+Not so for a computer!
+
+## Meaning for a computer
+
+* the string *dog* reflects none of the above
+    * even if a computer went to look up the definition of *dog*, the result would still just be a string of characters with no ties to the actual world
+* to a computer, text is **categorical** at *every* level, down to that of an individual word
+    * text is a string of characters with no organising principle relating it to anything
+* human-like mental representations of imagined real-world situations are not legible to computers
+
+## Meaning-related tasks ##
+
+  * Natural Language Understanding (as opposed to Processing):
+      * summarisation
+      * question answering
+      * …
+  * Word level
+      * lexical disambiguation
+      * coreference resolution
+  * Sentence level
+      * semantic parsing
+      * natural-language inference
+
+## WordNet: Organising lexical meaning
+
+Let's get WordNet and load it first
+
+```{python}
+#| output-location: column
+#| echo: true
+#| results: hold
+import nltk
+nltk.download('wordnet')
+from nltk.corpus import wordnet
+```
+
+We can look up a couple of words, e.g. *cappuccino* and *key*:
+
+```{python}
+#| output-location: column
+#| echo: true
+#| results: hold
+print('Cappuccino: ' + ', '.join([str(x) for x in wordnet.synsets('cappuccino')]))
+print('Key: ' + ', '.join([str(x) for x in wordnet.synsets('key')[:5]]))
+```
+
+------------------
+
+WordNet ‘knows’ the definitions:
+
+```{python}
+#| output-location: column
+#| echo: true
+#| results: hold
+key1 = wordnet.synset('key.n.01')
+key2 = wordnet.synset('key.n.02')
+key3 = wordnet.synset('key.n.03')
+print('Definition:', key1.definition())
+print('Words in this synonym set:', ', '.join([x.name() for x in key1.lemmas()]))
+print()
+print('Definition:', key2.definition())
+print('Words in this synonym set:', ', '.join([x.name() for x in key2.lemmas()]))
+print()
+print('Definition:', key3.definition())
+print('Words in this synonym set:', ', '.join([x.name() for x in key3.lemmas()]))
+```
+
+---------
+
+WordNet also ‘knows’ about **hypernyms** and **hyponyms**
+
+### for key1
+
+```{python}
+#| output-location: column
+#| echo: true
+#| results: hold
+print('Hypernyms:', key1.hypernyms())
+print('Hyponyms:', key1.hyponyms()[:3])
+```
+
+### for key2
+
+```{python}
+#| output-location: column
+#| echo: true
+#| results: hold
+print('Hypernyms:', key2.hypernyms())
+print('Hyponyms:', key2.hyponyms()[:3])
+```
+
+### for key3
+
+```{python}
+#| output-location: column
+#| echo: true
+#| results: hold
+print('Hypernyms:', key3.hypernyms())
+print('Hyponyms:', key3.hyponyms()[:3])
+```
+
+--------------
+
+Lowest common hypernym (how similar or different the meanings of two words are)
+
+### for `key1` and `key2`
+
+```{python}
+#| output-location: column
+#| echo: true
+#| results: hold
+key1.lowest_common_hypernyms(key2)
+```
+
+very different
+
+### for `key1` and `key3`
+
+```{python}
+#| output-location: column
+#| echo: true
+#| results: hold
+key1.lowest_common_hypernyms(key3)
+```
+
+very different
+
+### for `key2` and `key3`
+
+```{python}
+#| output-location: column
+#| echo: true
+#| results: hold
+key2.lowest_common_hypernyms(key3)
+```
+
+very different
+
+## Meaning similarity in terms of steps
+
+`0 = far; 1 = same`
+
+```{python}
+#| output-location: column
+#| echo: true
+#| results: hold
+print('Similarity of key1 to itself:', key1.path_similarity(key1))
+print('Similarity between key1 and key2:', key1.path_similarity(key2))
+print('Similarity between key2 and key1:', key2.path_similarity(key1))
+```
+
+## WordNet: synonyms and antonyms
+
+:::{.panel-tabset}
+
+#### synonyms
+
+```{python}
+#| output-location: column
+#| echo: true
+#| results: hold
+for ix, syn in enumerate(wordnet.synonyms('key')[:9]):
+    if syn:
+        synset = wordnet.synsets('key')[ix]
+        print(str(synset) + ': ' + synset.definition())
+        print('\tSynonyms: ' + ', '.join(syn))
+```
+
+#### antonyms
+
+(defined in terms of lemmas, not synsets)
+
+```{python}
+#| output-location: column
+#| echo: true
+#| results: hold
+for synset in wordnet.synsets('key'):
+    antonyms = [x.antonyms() for x in synset.lemmas() if len(x.antonyms())]
+    if antonyms:
+        print(str(synset) + '(' + ', '.join([x.name() for x in synset.lemmas()]) + '): '+ synset.definition())
+        for antonym_set in antonyms:
+            print('\tAntonyms:', ', '.join([x.name() for x in antonym_set]))
+```
+
+:::
+
+# Word meanings as vectors
+
+## Vector Semantics: meaning as distribution
+
+The meaning of a word is not a definition stored in a dictionary but a **pattern of use**. Words that appear in similar contexts tend to have similar meanings.
+
+::: {.callout-note}
+**@Firth:1957:** "You shall know a word by the company it keeps."
+:::
+
+This is a radical departure from the WordNet approach. WordNet **stipulates** meaning: a synset is a hand-built set of synonyms. Vector semantics **infers** meaning from co-occurrence statistics — no lexicographer, no explicit sense inventory.
+
+| WordNet | Vector semantics |
+|---|---|
+| Meaning is **explicit**, curated | Meaning is **implicit**, statistical |
+| Synsets are discrete | Vectors are continuous |
+| Senses are enumerated | Senses are blurred (or contextualised) |
+
+## From Counts to Dense Vectors
+
+Build a co-occurrence matrix 
+
+- rows are words
+- columns are contexts (surrounding words within a window). 
+
+Two words are similar if their rows have similar proportions. 
+
+Raw counts are sparse and high-dimensional; **Word2Vec** and **GloVe** compress this into a **dense vector** of 50–1,000 numbers, learned so that words in similar contexts get similar vectors.
+
+The key operation is **cosine similarity**:
+
+$$
+\cos(v, w) = \frac{v \cdot w}{\|v\| \, \|w\|}
+$$
+
+-------------
+
+Cosine ignores vector length (frequency) and measures only **direction** (contextual profile). Values range from 0 (no shared contexts) to 1 (identical proportions).
+
+```{python}
+#| label: vs-similarity
+import spacy
+nlp_md = spacy.load("en_core_web_md")   # medium model: includes word vectors
+
+tokens = nlp_md("dog cat banana")
+for t1 in tokens:
+    for t2 in tokens:
+        print(f"{t1.text:8s} {t2.text:8s} {t1.similarity(t2):.3f}")
+```
+
+Expected output (approximate): `dog`–`cat` ≈ 0.80, `dog`–`banana` ≈ 0.30. The model has learned that dogs and cats share contexts; bananas do not.
+
+::: {.callout-important}
+This is *not* a dictionary lookup! The model has never seen a definition of "dog." It has seen "dog" and "cat" in similar sentences, and inferred similarity from distribution alone.
+:::
+
+## The Analogy That Made Vectors Famous
+
+In Word2Vec and GloVe spaces, vector arithmetic recovers semantic relations:
+
+$$
+\vec{king} - \vec{man} + \vec{woman} \approx \vec{queen}
+$$
+
+Not programmed but **emerged** from co-occurrence statistics: 
+
+- vector for `king` encodes "royal" + "male." 
+- subtract `man` (removing "male"), 
+- add `woman` (inserting "female")
+
+⇒ nearest vector is `queen`. 
+
+The relation "male → female" is a consistent **offset** in the vector space.
+
+::: {.callout-important}
+The analogy works *statistically*, not *logically*. `king - man + woman ≈ queen` does not mean the model "understands" gender. It means the co-occurrence patterns of these four words have a linear structure that the embedding has captured. The model is a **map of usage**, not a **model of the world**.
+:::
+
+## The Limit: Static Vectors Cannot Disambiguate
+
+In Word2Vec and GloVe, **one word = one vector**, regardless of context. The word `key` has the same vector in:
+
+> *"She turned the **key** in the lock."*
+> *"The song is in a minor **key**."*
+
+The vector is an **average** of both senses, which means it is precise for neither. It sits somewhere between "a small metal object with teeth" and "a tonal centre in music" — close enough to both to be useful for coarse similarity, but not close enough to either to support a parser or an inference system that needs to know *which* key is at stake.
+
+## Contrast with WordNet
+
+WordNet *enumerates* senses: 
+
+- `key.n.01` (metal object for opening a lock), 
+- `key.n.02` (tonal centre), 
+- `key.n.03` (a means of solving a problem), and so on. 
+
+Vector semantics *collapses* them into one point, aggravating the **lexical ambiguity problem**
+
+- `porto` in Portuguese 
+- `стали` in Russian
+
+Single surface form is one, multiple senses, and the static vector cannot choose.
+
+## Vector semantics vs. WordNet: Summary
+
+| Task | WordNet | Static vectors | Contextual vectors |
+|---|---|---|---|
+| Find synonyms | **Yes** (synsets) | Partially (nearest neighbours) | Partially |
+| Measure similarity | Yes (path length) | **Yes** (cosine) | **Yes** (cosine) |
+| Solve analogies | No | **Yes** (vector arithmetic) | Yes |
+| Disambiguate a word in context | Requires WSD | **No** | **Yes** |
+| Handle novel words | No (fixed lexicon) | Partially (FastText subwords) | Partially |
+| Explain *why* two words are similar | Yes (definition) | No (opaque) | No (opaque) |
+
+## Word sense disambiguation (WSD)
+
+List possible meanings, choose appropriate one in context
+
+- compile list
+    - e.g. by using WordNet's synsets
+- tokenise sentence
+- use NLTK's `lesk` to check against surrounding context
+
+```{python}
+from nltk.tokenize import word_tokenize
+from nltk.wsd import lesk
+
+sense1 = lesk(word_tokenize('She turned the ignition key in the lock.'), 'key')
+print(sense1, sense1.definition())
+
+sense2 = lesk(word_tokenize('They sang music using minor diatonic scales.'), 'key')
+print(sense2, sense2.definition())
+```
+
+The results are very unstable and the procedure too suggestible.
+
+# Sentence meaning
+
+## Sentence meaning: Semantic parsing ##
+
+  * similar to the intermediate translation step in indirect-interpretation approaches to meaning
+  * an unambiguous logical representation is created and enriched with additional lexical information
+      * similar to what we saw for Treebanks in NLP
+
+
+## Sentence meaning: Natural Language Inference (NLI)
+
+Setup:
+
+```{python}
+#| cache: true
+from transformers import pipeline
+
+nli = pipeline(
+    "text-classification",
+    model="sileod/deberta-v3-base-tasksource-nli",
+    top_k=None
+)
+
+def check_nli(premise, hypothesis):
+    res = nli({"text": premise, "text_pair": hypothesis})
+    scores = {r["label"]: r["score"] for r in res}
+    label = max(scores, key=scores.get)
+    return label, scores[label]
+```
+
+## Entailment, contradiction & neutral
+
+```{python}
+from IPython.display import Markdown
+
+pairs = [
+    ("A dog is sleeping on the sofa.", "An animal is indoors."),
+    ("A dog is sleeping on the sofa.", "The dog is running in the park."),
+    ("A dog is sleeping on the sofa.", "The owner is an engineer."),
+]
+
+rows = ["| Premise | Hypothesis | Relation | Confidence |",
+        "|:--------|:-----------|:---------|:----------:|"]
+
+for p, h in pairs:
+    label, conf = check_nli(p, h)
+    rows.append(f"| {p} | {h} | **{label}** | {conf:.1%} |")
+
+Markdown("\n".join(rows))
+```
+
+## Equivalence vs. asymmetric entailment
+
+```{python}
+from IPython.display import Markdown
+
+tests = [
+    ("The meeting was moved to Friday.", "The meeting was postponed until Friday."),
+    ("A dog is sleeping on the sofa.", "An animal is indoors."),
+]
+
+rows = ["| Sentence A | Sentence B | A → B | B → A | Verdict |",
+        "|:-----------|:-----------|:-----:|:-----:|:--------|"]
+
+for a, b in tests:
+    ab, _ = check_nli(a, b)
+    ba, _ = check_nli(b, a)
+    verdict = "**Equivalence**" if (ab == "entailment" and ba == "entailment") else "One-way only"
+    rows.append(f"| {a} | {b} | {ab} | {ba} | {verdict} |")
+
+Markdown("\n".join(rows))
+```
+
+
+## References
+

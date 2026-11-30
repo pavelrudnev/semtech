@@ -1,0 +1,142 @@
+[
+  {
+    "objectID": "index.html#meaning-related-tasks",
+    "href": "index.html#meaning-related-tasks",
+    "title": "Introduction to the science of language",
+    "section": "Meaning-related tasks",
+    "text": "Meaning-related tasks\n\nNatural Language Understanding (as opposed to Processing):\n\nsummarisation\nquestion answering\n…\n\nWord level\n\nlexical disambiguation\ncoreference resolution\n\nSentence level\n\nsemantic parsing\nnatural-language inference"
+  },
+  {
+    "objectID": "index.html#wordnet-organising-lexical-meaning",
+    "href": "index.html#wordnet-organising-lexical-meaning",
+    "title": "Introduction to the science of language",
+    "section": "WordNet: Organising lexical meaning",
+    "text": "WordNet: Organising lexical meaning\nLet’s get WordNet and load it first\n\n\nimport nltk\nnltk.download('wordnet')\nfrom nltk.corpus import wordnet\n\n\n\nWe can look up a couple of words, e.g. cappuccino and key:\n\n\nprint('Cappuccino: ' + ', '.join([str(x) for x in wordnet.synsets('cappuccino')]))\nprint('Key: ' + ', '.join([str(x) for x in wordnet.synsets('key')[:5]]))\n\n\nCappuccino: Synset('cappuccino.n.01')\nKey: Synset('key.n.01'), Synset('key.n.02'), Synset('key.n.03'), Synset('key.n.04'), Synset('key.n.05')"
+  },
+  {
+    "objectID": "index.html#references",
+    "href": "index.html#references",
+    "title": "Introduction to the science of language",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\n\n\nFirth, John Rupert. 1957. A synopsis of linguistic theory 1930–1955. In John Rupert Firth (ed.), Studies in linguistic analysis, 1–32. (Special Volume of the Philological Society). Oxford: Blackwell.\n\n\nLewis, David K. 1972. General semantics. In Donald Davidson & Gilbert Harman (eds.), Semantics of natural language, 169–218. (Synthese Library). Dordrecht: D. Reidel."
+  },
+  {
+    "objectID": "index.html#meaning-similarity-in-terms-of-steps",
+    "href": "index.html#meaning-similarity-in-terms-of-steps",
+    "title": "Introduction to the science of language",
+    "section": "Meaning similarity in terms of steps",
+    "text": "Meaning similarity in terms of steps\n0 = far; 1 = same\n\n\nprint('Similarity of key1 to itself:', key1.path_similarity(key1))\nprint('Similarity between key1 and key2:', key1.path_similarity(key2))\nprint('Similarity between key2 and key1:', key2.path_similarity(key1))\n\n\nSimilarity of key1 to itself: 1.0\nSimilarity between key1 and key2: 0.0625\nSimilarity between key2 and key1: 0.0625"
+  },
+  {
+    "objectID": "index.html#sentence-meaning-semantic-parsing",
+    "href": "index.html#sentence-meaning-semantic-parsing",
+    "title": "Introduction to the science of language",
+    "section": "Sentence meaning: Semantic parsing",
+    "text": "Sentence meaning: Semantic parsing\n\nsimilar to the intermediate translation step in indirect-interpretation approaches to meaning\nan unambiguous logical representation is created and enriched with additional lexical information\n\nsimilar to what we saw for Treebanks in NLP"
+  },
+  {
+    "objectID": "index.html#synonyms-and-antonyms",
+    "href": "index.html#synonyms-and-antonyms",
+    "title": "Introduction to the science of language",
+    "section": "Synonyms and antonyms",
+    "text": "Synonyms and antonyms\n\nsynonymsantonyms\n\n\n\n\nfor ix, syn in enumerate(wordnet.synonyms('key')[:9]):\n    if syn:\n        synset = wordnet.synsets('key')[ix]\n        print(str(synset) + ': ' + synset.definition())\n        print('\\tSynonyms: ' + ', '.join(syn))\n\n\nSynset('key.n.04'): any of 24 major or minor diatonic scales that provide the tonal framework for a piece of music\n    Synonyms: tonality\nSynset('samara.n.01'): a winged often one-seed indehiscent fruit as of the ash or elm or maple\n    Synonyms: key_fruit, samara\nSynset('key.n.07'): United States lawyer and poet who wrote a poem after witnessing the British attack on Baltimore during the War of 1812; the poem was later set to music and entitled `The Star-Spangled Banner' (1779-1843)\n    Synonyms: Francis_Scott_Key, Key\nSynset('key.n.08'): a coral reef off the southern coast of Florida\n    Synonyms: Florida_key, cay\nSynset('key.n.09'): (basketball) a space (including the foul line) in front of the basket at each end of a basketball court; usually painted a different color from the rest of the court\n    Synonyms: paint\n\n\n\n\n(defined in terms of lemmas, not synsets)\n\n\nfor synset in wordnet.synsets('key'):\n    antonyms = [x.antonyms() for x in synset.lemmas() if len(x.antonyms())]\n    if antonyms:\n        print(str(synset) + '(' + ', '.join([x.name() for x in synset.lemmas()]) + '): '+ synset.definition())\n        for antonym_set in antonyms:\n            print('\\tAntonyms:', ', '.join([x.name() for x in antonym_set]))\n\n\nSynset('key.n.04')(key, tonality): any of 24 major or minor diatonic scales that provide the tonal framework for a piece of music\n    Antonyms: atonality"
+  },
+  {
+    "objectID": "index.html#wordnet-synonyms-and-antonyms",
+    "href": "index.html#wordnet-synonyms-and-antonyms",
+    "title": "Introduction to the science of language",
+    "section": "WordNet: synonyms and antonyms",
+    "text": "WordNet: synonyms and antonyms\n\nsynonymsantonyms\n\n\n\n\nfor ix, syn in enumerate(wordnet.synonyms('key')[:9]):\n    if syn:\n        synset = wordnet.synsets('key')[ix]\n        print(str(synset) + ': ' + synset.definition())\n        print('\\tSynonyms: ' + ', '.join(syn))\n\n\nSynset('key.n.04'): any of 24 major or minor diatonic scales that provide the tonal framework for a piece of music\n    Synonyms: tonality\nSynset('samara.n.01'): a winged often one-seed indehiscent fruit as of the ash or elm or maple\n    Synonyms: key_fruit, samara\nSynset('key.n.07'): United States lawyer and poet who wrote a poem after witnessing the British attack on Baltimore during the War of 1812; the poem was later set to music and entitled `The Star-Spangled Banner' (1779-1843)\n    Synonyms: Francis_Scott_Key, Key\nSynset('key.n.08'): a coral reef off the southern coast of Florida\n    Synonyms: Florida_key, cay\nSynset('key.n.09'): (basketball) a space (including the foul line) in front of the basket at each end of a basketball court; usually painted a different color from the rest of the court\n    Synonyms: paint\n\n\n\n\n(defined in terms of lemmas, not synsets)\n\n\nfor synset in wordnet.synsets('key'):\n    antonyms = [x.antonyms() for x in synset.lemmas() if len(x.antonyms())]\n    if antonyms:\n        print(str(synset) + '(' + ', '.join([x.name() for x in synset.lemmas()]) + '): '+ synset.definition())\n        for antonym_set in antonyms:\n            print('\\tAntonyms:', ', '.join([x.name() for x in antonym_set]))\n\n\nSynset('key.n.04')(key, tonality): any of 24 major or minor diatonic scales that provide the tonal framework for a piece of music\n    Antonyms: atonality"
+  },
+  {
+    "objectID": "index.html#vector-semantics-meaning-as-distribution",
+    "href": "index.html#vector-semantics-meaning-as-distribution",
+    "title": "Introduction to the science of language",
+    "section": "Vector Semantics: meaning as distribution",
+    "text": "Vector Semantics: meaning as distribution\nThe meaning of a word is not a definition stored in a dictionary but a pattern of use. Words that appear in similar contexts tend to have similar meanings.\n\n\n\n\n\n\nNote\n\n\nFirth (1957): “You shall know a word by the company it keeps.”\n\n\n\nThis is a radical departure from the WordNet approach. WordNet stipulates meaning: a synset is a hand-built set of synonyms. Vector semantics infers meaning from co-occurrence statistics — no lexicographer, no explicit sense inventory.\n\n\n\n\n\n\n\nWordNet\nVector semantics\n\n\n\n\nMeaning is explicit, curated\nMeaning is implicit, statistical\n\n\nSynsets are discrete\nVectors are continuous\n\n\nSenses are enumerated\nSenses are blurred (or contextualised)"
+  },
+  {
+    "objectID": "index.html#from-counts-to-dense-vectors",
+    "href": "index.html#from-counts-to-dense-vectors",
+    "title": "Introduction to the science of language",
+    "section": "From Counts to Dense Vectors",
+    "text": "From Counts to Dense Vectors\nBuild a co-occurrence matrix\n\nrows are words\ncolumns are contexts (surrounding words within a window).\n\nTwo words are similar if their rows have similar proportions.\nRaw counts are sparse and high-dimensional; Word2Vec and GloVe compress this into a dense vector of 50–1,000 numbers, learned so that words in similar contexts get similar vectors.\nThe key operation is cosine similarity:\n\\[\n\\cos(v, w) = \\frac{v \\cdot w}{\\|v\\| \\, \\|w\\|}\n\\]"
+  },
+  {
+    "objectID": "index.html#the-analogy-that-made-vectors-famous",
+    "href": "index.html#the-analogy-that-made-vectors-famous",
+    "title": "Introduction to the science of language",
+    "section": "The Analogy That Made Vectors Famous",
+    "text": "The Analogy That Made Vectors Famous\nIn Word2Vec and GloVe spaces, vector arithmetic recovers semantic relations:\n\\[\n\\vec{king} - \\vec{man} + \\vec{woman} \\approx \\vec{queen}\n\\]\nNot programmed but emerged from co-occurrence statistics:\n\nvector for king encodes “royal” + “male.”\nsubtract man (removing “male”),\nadd woman (inserting “female”)\n\n⇒ nearest vector is queen.\nThe relation “male → female” is a consistent offset in the vector space.\n\n\n\n\n\n\nImportant\n\n\nThe analogy works statistically, not logically. king - man + woman ≈ queen does not mean the model “understands” gender. It means the co-occurrence patterns of these four words have a linear structure that the embedding has captured. The model is a map of usage, not a model of the world."
+  },
+  {
+    "objectID": "index.html#the-limit-static-vectors-cannot-disambiguate",
+    "href": "index.html#the-limit-static-vectors-cannot-disambiguate",
+    "title": "Introduction to the science of language",
+    "section": "The Limit: Static Vectors Cannot Disambiguate",
+    "text": "The Limit: Static Vectors Cannot Disambiguate\nIn Word2Vec and GloVe, one word = one vector, regardless of context. The word key has the same vector in:\n\n“She turned the key in the lock.” “The song is in a minor key.”\n\nThe vector is an average of both senses, which means it is precise for neither. It sits somewhere between “a small metal object with teeth” and “a tonal centre in music” — close enough to both to be useful for coarse similarity, but not close enough to either to support a parser or an inference system that needs to know which key is at stake."
+  },
+  {
+    "objectID": "index.html#contrast-with-wordnet",
+    "href": "index.html#contrast-with-wordnet",
+    "title": "Introduction to the science of language",
+    "section": "Contrast with WordNet",
+    "text": "Contrast with WordNet\nWordNet enumerates senses:\n\nkey.n.01 (metal object for opening a lock),\nkey.n.02 (tonal centre),\nkey.n.03 (a means of solving a problem), and so on.\n\nVector semantics collapses them into one point, aggravating the lexical ambiguity problem\n\nporto in Portuguese\nстали in Russian\n\nSingle surface form is one, multiple senses, and the static vector cannot choose."
+  },
+  {
+    "objectID": "index.html#vector-semantics-vs.-wordnet-summary",
+    "href": "index.html#vector-semantics-vs.-wordnet-summary",
+    "title": "Introduction to the science of language",
+    "section": "Vector semantics vs. WordNet: Summary",
+    "text": "Vector semantics vs. WordNet: Summary\n\n\n\n\n\n\n\n\n\nTask\nWordNet\nStatic vectors\nContextual vectors\n\n\n\n\nFind synonyms\nYes (synsets)\nPartially (nearest neighbours)\nPartially\n\n\nMeasure similarity\nYes (path length)\nYes (cosine)\nYes (cosine)\n\n\nSolve analogies\nNo\nYes (vector arithmetic)\nYes\n\n\nDisambiguate a word in context\nRequires WSD\nNo\nYes\n\n\nHandle novel words\nNo (fixed lexicon)\nPartially (FastText subwords)\nPartially\n\n\nExplain why two words are similar\nYes (definition)\nNo (opaque)\nNo (opaque)"
+  },
+  {
+    "objectID": "index.html#what-is-meaning",
+    "href": "index.html#what-is-meaning",
+    "title": "Introduction to the science of language",
+    "section": "What is meaning?",
+    "text": "What is meaning?\nFocus on what you can do (Lewis 1972):\n\nWhen you know the meaning of a word, you can do more than point at the thing it names. You can use it in a sentence, reason with it, and place it in a network of other words."
+  },
+  {
+    "objectID": "index.html#word-sense-disambiguation-wsd",
+    "href": "index.html#word-sense-disambiguation-wsd",
+    "title": "Introduction to the science of language",
+    "section": "Word sense disambiguation (WSD)",
+    "text": "Word sense disambiguation (WSD)\nList possible meanings, choose appropriate one in context\n\ncompile list\n\ne.g. by using WordNet’s synsets\n\ntokenise sentence\nuse NLTK’s lesk to check against surrounding context\n\n\nfrom nltk.tokenize import word_tokenize\nfrom nltk.wsd import lesk\n\nsense1 = lesk(word_tokenize('She turned the ignition key in the lock.'), 'key')\nprint(sense1, sense1.definition())\n\nsense2 = lesk(word_tokenize('They sang music using minor diatonic scales.'), 'key')\nprint(sense2, sense2.definition())\n\nSynset('key.n.01') metal device shaped in such a way that when it is inserted into the appropriate lock the lock's mechanism can be rotated\nSynset('key.n.04') any of 24 major or minor diatonic scales that provide the tonal framework for a piece of music\n\n\nThe results are very unstable and the procedure too suggestible."
+  },
+  {
+    "objectID": "index.html#meaning-for-a-computer",
+    "href": "index.html#meaning-for-a-computer",
+    "title": "Introduction to the science of language",
+    "section": "Meaning for a computer",
+    "text": "Meaning for a computer\n\nthe string dog reflects none of the above\n\neven if a computer went to look up the definition of dog, the result would still just be a string of characters with no ties to the actual world\n\nto a computer, text is categorical at every level, down to that of an individual word\n\ntext is a string of characters with no organising principle relating it to anything\n\nhuman-like mental representations of imagined real-world situations are not legible to computers"
+  },
+  {
+    "objectID": "index.html#sentence-meaning-natural-language-inference-nli",
+    "href": "index.html#sentence-meaning-natural-language-inference-nli",
+    "title": "Introduction to the science of language",
+    "section": "Sentence meaning: Natural Language Inference (NLI)",
+    "text": "Sentence meaning: Natural Language Inference (NLI)\nSetup:\n\nfrom transformers import pipeline\n\nnli = pipeline(\n    \"text-classification\",\n    model=\"sileod/deberta-v3-base-tasksource-nli\",\n    top_k=None\n)\n\ndef check_nli(premise, hypothesis):\n    res = nli({\"text\": premise, \"text_pair\": hypothesis})\n    scores = {r[\"label\"]: r[\"score\"] for r in res}\n    label = max(scores, key=scores.get)\n    return label, scores[label]"
+  },
+  {
+    "objectID": "index.html#natural-language-inference-nli-setup",
+    "href": "index.html#natural-language-inference-nli-setup",
+    "title": "Introduction to the science of language",
+    "section": "Natural Language Inference (NLI): Setup",
+    "text": "Natural Language Inference (NLI): Setup\nSetup:\n\nfrom transformers import pipeline\n\nnli = pipeline(\n    \"text-classification\",\n    model=\"sileod/deberta-v3-base-tasksource-nli\",\n    top_k=None\n)\n\ndef check_nli(premise, hypothesis):\n    res = nli({\"text\": premise, \"text_pair\": hypothesis})\n    scores = {r[\"label\"]: r[\"score\"] for r in res}\n    label = max(scores, key=scores.get)\n    return label, scores[label]"
+  },
+  {
+    "objectID": "index.html#entailment-contradiction-neutral",
+    "href": "index.html#entailment-contradiction-neutral",
+    "title": "Introduction to the science of language",
+    "section": "Entailment, contradiction & neutral",
+    "text": "Entailment, contradiction & neutral\n\nfrom IPython.display import Markdown\n\npairs = [\n    (\"A dog is sleeping on the sofa.\", \"An animal is indoors.\"),\n    (\"A dog is sleeping on the sofa.\", \"The dog is running in the park.\"),\n    (\"A dog is sleeping on the sofa.\", \"The owner is an engineer.\"),\n]\n\nrows = [\"| Premise | Hypothesis | Relation | Confidence |\",\n        \"|:--------|:-----------|:---------|:----------:|\"]\n\nfor p, h in pairs:\n    label, conf = check_nli(p, h)\n    rows.append(f\"| {p} | {h} | **{label}** | {conf:.1%} |\")\n\nMarkdown(\"\\n\".join(rows))\n\n\n\n\n\n\n\n\n\n\nPremise\nHypothesis\nRelation\nConfidence\n\n\n\n\nA dog is sleeping on the sofa.\nAn animal is indoors.\nentailment\n97.3%\n\n\nA dog is sleeping on the sofa.\nThe dog is running in the park.\ncontradiction\n99.6%\n\n\nA dog is sleeping on the sofa.\nThe owner is an engineer.\nneutral\n99.2%"
+  },
+  {
+    "objectID": "index.html#equivalence-vs.-asymmetric-entailment",
+    "href": "index.html#equivalence-vs.-asymmetric-entailment",
+    "title": "Introduction to the science of language",
+    "section": "Equivalence vs. asymmetric entailment",
+    "text": "Equivalence vs. asymmetric entailment\n\nfrom IPython.display import Markdown\n\ntests = [\n    (\"The meeting was moved to Friday.\", \"The meeting was postponed until Friday.\"),\n    (\"A dog is sleeping on the sofa.\", \"An animal is indoors.\"),\n]\n\nrows = [\"| Sentence A | Sentence B | A → B | B → A | Verdict |\",\n        \"|:-----------|:-----------|:-----:|:-----:|:--------|\"]\n\nfor a, b in tests:\n    ab, _ = check_nli(a, b)\n    ba, _ = check_nli(b, a)\n    verdict = \"**Equivalence**\" if (ab == \"entailment\" and ba == \"entailment\") else \"One-way only\"\n    rows.append(f\"| {a} | {b} | {ab} | {ba} | {verdict} |\")\n\nMarkdown(\"\\n\".join(rows))\n\n\n\n\n\n\n\n\n\n\n\nSentence A\nSentence B\nA → B\nB → A\nVerdict\n\n\n\n\nThe meeting was moved to Friday.\nThe meeting was postponed until Friday.\nentailment\nentailment\nEquivalence\n\n\nA dog is sleeping on the sofa.\nAn animal is indoors.\nentailment\nneutral\nOne-way only"
+  }
+]

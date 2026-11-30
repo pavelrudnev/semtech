@@ -1,0 +1,23 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "semantics-and-language-technology"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - about.qmd
+
+editor: visual
+
+jupyter: langtech-py312      # top-level: selects the kernel
+
+execute:
+  engine: jupyter
+  echo: true
+  warning: false
+  freeze: auto
+
+validate-yaml: false
